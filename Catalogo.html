@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioNexis</title>
+    <link rel="icon" type="image/png" href="Imagenes/ChatGPT Image Mar 28, 2026, 07_33_03 PM.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/Catalogo-Css.css">
+</head>
+<body>
+
+    <header>
+        <a href="Index.html" class="logo">
+            <img src="Imagenes/Elegant_BiblioNexis_logo_design-removebg-preview.png" alt="BiblioNexis Logo">
+        </a>
+        <nav>
+            <a href="Catalogo.html" class="nav-link">CATÁLOGO</a>
+            <a href="Novedades.html" class="nav-link">NOSOTROS</a>
+            <a href="Contacto.html" class="nav-link">CONTACTO</a>
+            <a href="Novedades.html" class="nav-link">NOVEDADES</a>
+            <a href="#" class="btn-register">REGISTRARSE</a>
+        </nav>
+    </header>
+
+ <div class="hero-banner">
+  <div class="banner-overlay"></div>
+  
+  <img src="https://c.pxhere.com/photos/ab/d6/male_reading_sitting_book_man_caucasian_adult_person-648217.jpg!d" alt="Librería de Fondo" class="banner-img">
+
+  <div class="banner-content">
+    <span class="banner-tag">Explora nuestra colección</span>
+    <h1>Bienvenidos al <span>Catalogo</span></h1>
+    <p>Sumérgete en historias inolvidables. Descubre títulos seleccionados de fantasía, ciencia ficción y más.</p>
+    
+    <div class="banner-actions">
+      
+    </div>
+  </div>
+</div>
+<br>
+<br>
+<br>
+  <h2 class="main-title">Descubre nuestros mejores libros</h2>
+    
+<div class="carousel-container" id="catalogoCarousel">
+  <div class="carousel-track">
+    <div class="carousel-item">
+      <img src="https://m.media-amazon.com/images/I/814u34ozFmL._SY385_.jpg" alt="Libro 1">
+      <div class="book-title">Hasta que caiga la luna</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl8.casadellibro.com/a/l/s7/28/9788445018828.webp" alt="Libro 2">
+      <div class="book-title">HARMONY</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl4.casadellibro.com/a/l/s7/04/9788408312604.webp" alt="Libro 3">
+      <div class="book-title">31 DÍAS PARA ENAMORARTE</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl2.casadellibro.com/a/l/s7/02/9788408320302.webp" alt="Libro 4">
+      <div class="book-title">EL JUEGO DE DANTE</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl2.casadellibro.com/a/l/s7/72/9788408312772.webp" alt="Libro 5">
+      <div class="book-title">LEGADO 1. ECOS DE TORMENTA</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl3.casadellibro.com/a/l/s7/83/9791388132483.webp" alt="Libro 6">
+      <div class="book-title">YO VOY CONMIGO</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl8.casadellibro.com/a/l/s7/68/9788427054868.webp" alt="Libro 7">
+      <div class="book-title">JANO Y EL TALISMÁN DEL TRUENO</div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://imagessl9.casadellibro.com/a/l/s7/29/9788408310129.webp" alt="Libro 8">
+      <div class="book-title">ALAS DE ÓNIX </div>
+    </div>
+     <div class="carousel-item">
+      <img src="https://imagessl6.casadellibro.com/a/l/s7/66/9788466432566.webp" alt="Libro 9">
+      <div class="book-title">ALES DE SANG</div>
+    </div>
+     <div class="carousel-item">
+      <img src="https://imagessl3.casadellibro.com/a/l/s7/03/9788408314103.webp" alt="Libro 10">
+      <div class="book-title">JLOS RELOJES</div>
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button class="btn btn-prev"><</button>
+    <button class="btn btn-next">></button>
+  </div>
+</div>
+
+
+<div class="library-system" id="bookCatalog">
+  <div class="category-nav">
+    <button class="nav-item active" data-filter="Todos">
+      <i class="fa-solid fa-layer-group"></i> Todos
+    </button>
+    <button class="nav-item" data-filter="Fantasía">
+      <i class="fa-solid fa-wand-sparkles"></i> Fantasía
+    </button>
+    <button class="nav-item" data-filter="Ciencia Ficción">
+      <i class="fa-solid fa-atom"></i> Ciencia Ficción
+    </button>
+     <button class="nav-item" data-filter="Romántica">
+      <i class="fa-solid fa-atom"></i> Romántica
+    </button>
+     <button class="nav-item" data-filter="Terror">
+      <i class="fa-solid fa-atom"></i> Terror
+    </button>
+     <button class="nav-item" data-filter="Juvenil">
+      <i class="fa-solid fa-atom"></i> Juvenil
+    </button>
+     <button class="nav-item" data-filter="Infantil">
+     <i class="fa-solid fa-rocket"></i> Infantil
+    </button>
+     <button class="nav-item" data-filter="Aventuras">
+      <i class="fa-solid fa-atom"></i> Aventuras
+    </button>
+    
+  </div>
+
+  <div class="book-grid">
+    <article class="book-card" data-category="Fantasía">
+      <div class="book-cover">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=400" alt="Libro">
+      </div>
+      <div class="book-content">
+        <h3>El Camino de los Reyes</h3>
+        <p class="author">Brandon Sanderson</p>
+        <div class="book-meta">
+          <span class="price">$24.99</span>
+          <button class="btn-action">Detalles</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="book-card" data-category="Ciencia Ficción">
+      <div class="book-cover">
+        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=400" alt="Libro">
+      </div>
+      <div class="book-content">
+        <h3>Fundación</h3>
+        <p class="author">Isaac Asimov</p>
+        <div class="book-meta">
+          <span class="price">$18.00</span>
+          <button class="btn-action">Detalles</button>
+        </div>
+      </div>
+    </article>
+
+     <article class="book-card" data-category="Ciencia Ficción">
+      <div class="book-cover">
+        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=400" alt="Libro">
+      </div>
+      <div class="book-content">
+        <h3>Fundación</h3>
+        <p class="author">Isaac Asimov</p>
+        <div class="book-meta">
+          <span class="price">$18.00</span>
+          <button class="btn-action">Detalles</button>
+        </div>
+      </div>
+    </article>
+
+     <article class="book-card" data-category="Ciencia Ficción">
+      <div class="book-cover">
+        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=400" alt="Libro">
+      </div>
+      <div class="book-content">
+        <h3>Fundación</h3>
+        <p class="author">Isaac Asimov</p>
+        <div class="book-meta">
+          <span class="price">$18.00</span>
+          <button class="btn-action">Detalles</button>
+        </div>
+      </div>
+    </article>
+
+     <article class="book-card" data-category="Ciencia Ficción">
+      <div class="book-cover">
+        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=400" alt="Libro">
+      </div>
+      <div class="book-content">
+        <h3>Fundación</h3>
+        <p class="author">Isaac Asimov</p>
+        <div class="book-meta">
+          <span class="price">$18.00</span>
+          <button class="btn-action">Detalles</button>
+        </div>
+      </div>
+    </article>
+
+     <article class="book-card" data-category="Ciencia Ficción">
+      <div class="book-cover">
+        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=400" alt="Libro">
+      </div>
+      <div class="book-content">
+        <h3>Fundación</h3>
+        <p class="author">Isaac Asimov</p>
+        <div class="book-meta">
+          <span class="price">$18.00</span>
+          <button class="btn-action">Detalles</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+
+  <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="Imagenes/Elegant_BiblioNexis_logo_design-removebg-preview.png" alt="Logo">
+                <p>Tu puerta de entrada al conocimiento infinito. Exploramos el futuro de la lectura desde 2026.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explorar</h4>
+                <ul>
+                    <li><a href="#">Catálogo</a></li>
+                    <li><a href="#">Ofertas     </a></li>
+                    <li><a href="#">Novedades</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contactanos </h4>
+                <p><i class="fas fa-envelope"></i>BiblioNexisInfo@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +1 829 766 0552</p>
+                <p><i class="fas fa-map-marker-alt"></i> Santo Domingo Este, RD</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BiblioNexis. Hecho con <i class="fas fa-heart"></i> para lectores.</p>
+        </div>
+    </footer>
+
+
+
+
+<Script src="Js/JS-Catalogo.js"></script>
+
+</body>
+</html>

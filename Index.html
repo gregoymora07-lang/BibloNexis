@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblioNexis</title>
+    <link rel="icon" type="image/png" href="Imagenes/ChatGPT Image Mar 28, 2026, 07_33_03 PM.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/Css-Index.css">
+</head>
+<body>
+
+    <header>
+        <a href="Index.html" class="logo">
+            <img src="Imagenes/Elegant_BiblioNexis_logo_design-removebg-preview.png" alt="BiblioNexis Logo">
+        </a>
+        <nav>
+            <a href="Catalogo.html" class="nav-link">CATÁLOGO</a>
+            <a href="nosotros.html" class="nav-link">NOSOTROS</a>
+            <a href="Contacto.html" class="nav-link">CONTACTO</a>
+            <a href="Novedades.html" class="nav-link">NOVEDADES</a>
+            <a href="Register.html" class="btn-register">REGISTRARSE</a>
+        </nav>
+    </header>
+
+    <section class="hero-container">
+        <button class="hero-ctrl hero-prev" onclick="changeHeroSlide(-1)">❮</button>
+        <button class="hero-ctrl hero-next" onclick="changeHeroSlide(1)">❯</button>
+
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1470');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2>Innovación en cada página</h2>
+                <p>Descubre la nueva era de la lectura digital y física.</p>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1470');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2>Tu biblioteca en cualquier lugar</h2>
+                <p>Accede a miles de títulos desde tus dispositivos favoritos.</p>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1470');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2>Envíos Garantizados</h2>
+                <p>Recibe tus libros físicos en la puerta de tu hogar.</p>
+            </div>
+        </div>
+    </section>
+
+     <section class="categories-section">
+        <div class="categories-container">
+            <div class="category-card"><div class="card-inner"><h3>CATALOGO</h3><a href="Catalogo.html" class="A">VER MÁS</a></div></div>
+            <div class="category-card"><div class="card-inner"><h3>NOSOTROS</h3><a href="" class="A">VER MÁS</a></div></div>
+            <div class="category-card"><div class="card-inner"><h3>CONTACTO</h3><a href="Contacto.html" class="A">VER MÁS</a></div></div>
+        </div>
+    </section>
+
+    <section class="info-banner">
+        <div class="info-container">
+            <div class="info-item">
+                <div class="icon-circle"><i class="fab fa-whatsapp"></i></div>
+                <div class="info-text"><h4>WHATSAPP</h4><p>1 (829) 766-0552</p></div>
+            </div>
+            <div class="info-item">
+                <div class="icon-circle"><i class="fas fa-truck"></i></div>
+                <div class="info-text"><h4>ENVÍOS</h4><p>Todo el país</p></div>
+            </div>
+            <div class="info-item">
+                <div class="icon-circle"><i class="fas fa-book"></i></div>
+                <div class="info-text"><h4>FORMATOS</h4><p>Físicos y Digitales</p></div>
+            </div>
+        </div>
+    </section>
+<br>
+<br>
+<br>
+    <div class="header-title">LA LIBRERÍA MÁS GRANDE DE LA CIUDAD</div>
+
+    <div class="banner-container">
+        <div class="section novedades">
+            <h2>NOVEDADES</h2>
+        </div>
+        <div class="section clasicos">
+            <h2>CLÁSICOS</h2>
+        </div>
+    </div>
+
+    <br>
+    <br>
+    <br>
+    <section class="top-ventas-section">
+        <h2 class="main-title">Los libros más leídos del més de abril </h2>
+        
+        <div class="carousel-wrapper">
+            <button class="nav-btn prev-btn" onclick="moveCarousel(-1)">❮</button>
+            
+            <div class="carousel-viewport" id="carouselViewport">
+                <div id="bookTrack" class="carousel-track">
+                    </div>
+            </div>
+            
+            <button class="nav-btn next-btn" onclick="moveCarousel(1)">❯</button>
+        </div>
+    </section>
+
+
+    <section class="app-promo-section">
+        <div class="promo-content">
+            <h2>Tu biblioteca entera, en la palma de tu mano</h2>
+            <p>
+                Lleva tus historias favoritas a donde quiera que vayas. Lee offline, 
+                personaliza tu modo de lectura y compra las últimas novedades con un solo toque.
+            </p>
+            
+            <div class="download-links">
+                <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" class="store-btn"></a>
+                <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" class="store-btn"></a>
+            </div>
+
+            <a href="#" class="web-link">O sigue leyendo en nuestra versión web →</a>
+        </div>
+
+        <div class="promo-visual">
+            <div class="circle-decor"></div>
+            <img src="Imagenes/ca0d7829-bece-4831-9703-a0f1b6892c95.png" alt="Vista App Móvil" class="phone-display" style="position: relative; z-index: 1;">
+        </div>
+    </section>
+
+    <h1> hola esto es una prueba de mi primer commmit, historico</h1>
+    
+    
+     <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="Imagenes/Elegant_BiblioNexis_logo_design-removebg-preview.png" alt="Logo">
+                <p>Tu puerta de entrada al conocimiento infinito. Exploramos el futuro de la lectura desde 2026.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explorar</h4>
+                <ul>
+                    <li><a href="#">Catálogo</a></li>
+                    <li><a href="#">Ofertas     </a></li>
+                    <li><a href="#">Novedades</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contactanos </h4>
+                <p><i class="fas fa-envelope"></i>BiblioNexisInfo@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +1 829 766 0552</p>
+                <p><i class="fas fa-map-marker-alt"></i> Santo Domingo Este, RD</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BiblioNexis. Hecho con <i class="fas fa-heart"></i> para lectores.</p>
+        </div>
+    </footer>
+
+    <script src="Js/JS-Index.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta y Registro | BiblioNexis</title>
+    <link rel="stylesheet" href="CSS/Register-css.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <header class="navbar">
+        <a href="Index.html" class="logo">
+            <img src="Imagenes/Elegant_BiblioNexis_logo_design-removebg-preview.png" alt="BiblioNexis Logo">
+        </a>
+        <nav class="nav-links">
+            <a href="Catalogo.html">CATÁLOGO</a>
+            <a href="nosotros.html">NOSOTROS</a>
+            <a href="Contacto.html">CONTACTO</a>
+            <a href="Novedades.html">NOVEDADES</a>
+            <a href="register.html" class="btn-nav-active">REGISTRARSE</a>
+        </nav>
+    </header>
+
+    <!-- Contenedor Principal con animación de entrada hacia la izquierda -->
+    <main class="register-container">
+        <div class="register-card slide-in-left" id="authCard">
+            <!-- Columna Izquierda: Banner -->
+            <div class="register-banner">
+                <div class="banner-overlay">
+                    <span class="tag-verde">BIBLIONEXIS</span>
+                    <h2 id="bannerTitle">Tu próxima gran historia comienza aquí</h2>
+                    <p id="bannerText">Crea tu cuenta gratuita para reservar ejemplares, guardar tus libros favoritos y recibir envíos garantizados.</p>
+                    <div class="banner-features">
+                        <div>✓ Préstamos y reservas rápidas</div>
+                        <div>✓ Acceso a novedades exclusivas</div>
+                        <div>✓ Historial de lectura personalizado</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Vistas de Registro y Login -->
+            <div class="register-form-section">
+
+                <!-- APARTADO 1: REGISTRO -->
+                <div id="registroSection" class="auth-view active-view">
+                    <div class="form-header">
+                        <h1>Crear Cuenta</h1>
+                        <p>Completa tus datos para registrarte en BiblioNexis</p>
+                    </div>
+
+                    <form id="registerForm" novalidate>
+                        <div class="input-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" placeholder="Ej. Gregory Pérez" required>
+                            <small class="error-msg" id="errorNombre"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" placeholder="correo@ejemplo.com" required>
+                            <small class="error-msg" id="errorEmail"></small>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="password">Contraseña</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" required>
+                                    <button type="button" class="toggle-pass" data-target="password">👁️</button>
+                                </div>
+                                <small class="error-msg" id="errorPassword"></small>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="confirmPassword">Confirmar contraseña</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="confirmPassword" placeholder="Repite tu contraseña" required>
+                                    <button type="button" class="toggle-pass" data-target="confirmPassword">👁️</button>
+                                </div>
+                                <small class="error-msg" id="errorConfirm"></small>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terminos" required>
+                            <label for="terminos">Acepto los <a href="#">Términos y Condiciones</a> y la política de privacidad.</label>
+                        </div>
+                        <small class="error-msg" id="errorTerminos"></small>
+
+                        <button type="submit" class="btn-submit">REGISTRARME</button>
+
+                        <div id="mensajeExitoRegistro" class="success-banner" style="display: none;">
+                            ¡Cuenta creada con éxito! Redirigiendo al catálogo...
+                        </div>
+                    </form>
+
+                    <!-- Botón para cambiar al apartado de Iniciar Sesión -->
+                    <div class="switch-box">
+                        <button type="button" id="btnYaRegistrado" class="btn-switch">
+                            ¿Te has registrado?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- APARTADO 2: INICIAR SESIÓN -->
+                <div id="loginSection" class="auth-view">
+                    <div class="form-header">
+                        <h1>Iniciar Sesión</h1>
+                        <p>Ingresa con tu correo y contraseña para acceder a tu cuenta</p>
+                    </div>
+
+                    <form id="loginForm" novalidate>
+                        <div class="input-group">
+                            <label for="loginEmail">Correo electrónico</label>
+                            <input type="email" id="loginEmail" placeholder="correo@ejemplo.com" required>
+                            <small class="error-msg" id="errorLoginEmail"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPassword">Contraseña</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+                                <button type="button" class="toggle-pass" data-target="loginPassword">👁️</button>
+                            </div>
+                            <small class="error-msg" id="errorLoginPassword"></small>
+                        </div>
+
+                        <button type="submit" class="btn-submit btn-verde">INICIAR SESIÓN</button>
+
+                        <div id="mensajeExitoLogin" class="success-banner" style="display: none;">
+                            ¡Bienvenido de nuevo! Redirigiendo al catálogo...
+                        </div>
+                    </form>
+
+                    <div class="switch-box">
+                        <button type="button" id="btnIrRegistro" class="btn-switch">
+                            ¿No tienes cuenta? Crear una aquí
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Franja verde característica -->
+    <footer class="footer-strip">
+        <p>© 2026 BiblioNexis — La librería más grande de la ciudad</p>
+    </footer>
+
+    <script src="Js/js-Register.js"></script>
+</body>
+</html>
