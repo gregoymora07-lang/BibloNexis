@@ -1,0 +1,535 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+    --arctic-dark: #243C4C;    /* Azul muy oscuro */
+    --arctic-blue: #5289AD;    /* Azul medio */
+    --arctic-steel: #698696;   /* Azul acero */
+    --arctic-light: #ACBCBF;   /* Gris azulado claro */
+    --arctic-white: #F4FCFB;   /* Blanco ártico */
+    --pure-white: #ffffff;
+    --accent-green: #7ed321;   /* Verde Acción */
+    --accent-pink: #e91e63;    /* Rosa para badges */
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+}
+
+body { 
+    background-color: var(--pure-white); 
+    color: var(--arctic-dark); 
+    overflow-x: hidden; 
+    line-height: 1.6; 
+}
+
+/* ==========================================================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================================================== */
+header {
+    background: var(--pure-white);
+    padding: 0.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo img { height: 80px; width: auto; }
+
+nav { display: flex; gap: 25px; align-items: center; }
+
+.nav-link { 
+    color: var(--arctic-dark); 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.85rem; 
+    transition: 0.3s; 
+}
+
+.nav-link:hover { color: var(--arctic-blue); }
+
+.btn-register { 
+    background: var(--arctic-dark); 
+    color: var(--pure-white); 
+    padding: 10px 22px; 
+    border-radius: 5px; 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-register:hover { background: var(--arctic-blue); }
+
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px; /* Más ancho */
+  height: 500px;
+  margin: 0 auto;
+  background-color: transparent; /* Sin fondo negro */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  perspective: 1000px; /* Efecto de profundidad */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-item {
+  position: absolute;
+  width: 220px;
+  height: 320px;
+  background-color: #333;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay para el nombre del libro */
+.book-title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.carousel-item.active .book-title {
+  opacity: 1;
+}
+
+/* Filtro oscuro para los laterales */
+.carousel-item:not(.active)::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  transition: background 0.5s;
+}
+
+/* Botones con el estilo original */
+.carousel-controls { margin-top: 30px; display: flex; gap: 15px; z-index: 10; }
+.btn { padding: 12px 28px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.btn-prev { background: #444; color: white; }
+.btn-next { background: #64dd17; color: white; }
+
+
+
+/* Contenedor principal de la librería */
+.library-system {
+  padding: 60px 20px;
+  font-family: 'Inter', sans-serif;
+  color:  #243C4C;
+  background-color: #ffffff;
+}
+
+/* Navegación de Filtros - Espacio agrandado */
+.category-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px; /* Más espacio entre botones */
+  margin-bottom: 70px; /* Más espacio hacia abajo */
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  background: #ffffff;
+  border: 2px solid #243C4C; /* Borde más marcado */
+  padding: 14px 28px; /* Botones más grandes */
+  border-radius: 100px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #243C4C;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+/* Los textos de los filtros nunca se esconden */
+.nav-item i, .nav-item span {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block;
+}
+
+.nav-item.active, .nav-item:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* Grid de Libros */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Animación de entrada de las cards */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.book-card {
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.5s ease forwards;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+/* Efecto de levantamiento */
+.book-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.book-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-content {
+  padding: 25px;
+}
+
+.book-content h3 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.author { color: #666666; margin: 8px 0 20px 0; font-size: 0.95rem; }
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.price { font-weight: 800; font-size: 1.2rem; color: #111111; }
+
+.btn-action {
+  background: none;
+  border: 2px solid  #243C4C;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #111111;
+}
+
+.btn-action:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+
+   .main-footer { 
+    background: var(--arctic-dark); 
+    color: white; 
+    padding: 70px 5% 30px; 
+    margin-top: 50px; 
+}
+
+.footer-top { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 40px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.footer-brand img { 
+    height: 70px; 
+    margin-bottom: 20px;
+    filter: brightness(0) invert(1); 
+    }
+
+.footer-brand p { color: var(--arctic-light); font-size: 0.95rem; margin-bottom: 20px; }
+
+.social-icons { display: flex; gap: 15px; }
+
+.social-icons a { 
+    color: white; 
+    font-size: 1.4rem; 
+    transition: 0.3s; 
+    background: rgba(255,255,255,0.1); 
+    width: 40px; 
+    height: 40px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.social-icons a:hover { background: var(--accent-green); transform: translateY(-3px); }
+
+.footer-links h4, .footer-contact h4 { 
+    font-size: 1.2rem; 
+    margin-bottom: 25px; 
+    position: relative; 
+}
+
+.footer-links h4::after {
+    content: ''; 
+    position: absolute; 
+    left: 0; 
+    bottom: -8px;
+    width: 30px; 
+    height: 2px; 
+    background: var(--accent-green);
+}
+
+.footer-links ul { 
+    list-style: none;
+ }
+
+.footer-links li {
+     margin-bottom: 12px; 
+    }
+
+.footer-links a {
+     color: var(--arctic-light); 
+     text-decoration: none; 
+     transition: 0.3s; 
+    }
+
+.footer-links a:hover {
+     color: white; 
+    padding-left: 5px; 
+}
+
+.footer-bottom { 
+    text-align: center; 
+    margin-top: 60px; 
+    padding-top: 30px; 
+    border-top: 1px solid rgba(255,255,255,0.1); 
+    font-size: 0.85rem; 
+    color: var(--arctic-steel);
+}
+
+/* Contenedor principal con relación de aspecto */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    height: 80vh; /* Ocupa el 80% de la altura de la pantalla */
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, sans-serif;
+    border-bottom: 3px solid #111111; /* Borde inferior premium */
+  }
+
+  /* La imagen de fondo con animación de zoom suave */
+  .banner-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    animation: imageZoomIn 10s ease-out forwards; /* Zoom lento al cargar */
+  }
+
+  /* Capa oscura para legibilidad del texto */
+  .banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Superposición oscura (50% negro) */
+    z-index: 2;
+  }
+
+  /* Contenido del anuncio superpuesto */
+  .banner-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: #ffffff; /* Texto blanco sobre fondo oscuro */
+    max-width: 800px;
+    padding: 20px;
+    animation: fadeInUpBanner 1s ease-out forwards;
+  }
+
+  /* Pequeña etiqueta superior */
+  .banner-tag {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  /* Título principal con subrayado */
+  .banner-content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .banner-content h1 span {
+    text-decoration: underline;
+    text-decoration-color: #ffffff;
+    text-underline-offset: 6px;
+  }
+
+  /* Párrafo descriptivo */
+  .banner-content p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 50px;
+    font-weight: 400;
+  }
+
+  /* Contenedor de botones con espaciado */
+  .banner-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  /* Botón Principal (Blanco sólido con texto negro) */
+  .btn-primary {
+    background-color: #ffffff;
+    color: #111111;
+    padding: 18px 40px;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 6px;
+    border: 2px solid #ffffff;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+
+  /* Botón Secundario (Transparente con borde blanco) */
+  .btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 18px 40px;
+    text-decoration: none;
+    font-weight: 800;
+    border: 2px solid #ffffff; /* Borde grueso blanco */
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+
+  /* Efectos hover premium */
+  .btn-primary:hover {
+    background-color: transparent;
+    color: #ffffff;
+    transform: translateY(-5px);
+  }
+
+  .btn-secondary:hover {
+    background-color: #ffffff;
+    color: #111111;
+    transform: translateY(-5px);
+  }
+
+  /* Animación de entrada para el contenido */
+  @keyframes fadeInUpBanner {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Animación de zoom lento para la imagen de fondo */
+  @keyframes imageZoomIn {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.1); /* Zoom de 10% */
+    }
+  }
+
+  /* Responsive - Ajustes para móviles */
+  @media (max-width: 768px) {
+    .banner-content h1 {
+      font-size: 2.8rem;
+    }
+    .banner-content p {
+      font-size: 1.1rem;
+    }
+    .banner-actions {
+      flex-direction: column; /* Botones apilados en móvil */
+      gap: 15px;
+    }
+    .hero-banner {
+      height: 70vh;
+    }
+  }
+
+.main-title { 
+            text-align: center; 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            margin-bottom: 40px; 
+            color: var(--arctic-dark);
+        }

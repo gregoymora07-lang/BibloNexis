@@ -1,0 +1,655 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+    --arctic-dark: #243C4C;    /* Azul muy oscuro */
+    --arctic-blue: #5289AD;    /* Azul medio */
+    --arctic-steel: #698696;   /* Azul acero */
+    --arctic-light: #ACBCBF;   /* Gris azulado claro */
+    --arctic-white: #F4FCFB;   /* Blanco ártico */
+    --pure-white: #ffffff;
+    --accent-green: #7ed321;   /* Verde Acción */
+    --accent-pink: #e91e63;    /* Rosa para badges */
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+}
+
+body { 
+    background-color: var(--pure-white); 
+    color: var(--arctic-dark); 
+    overflow-x: hidden; 
+    line-height: 1.6; 
+}
+
+/* ==========================================================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================================================== */
+header {
+    background: var(--pure-white);
+    padding: 0.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo img { height: 80px; width: auto; }
+
+nav { display: flex; gap: 25px; align-items: center; }
+
+.nav-link { 
+    color: var(--arctic-dark); 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.85rem; 
+    transition: 0.3s; 
+}
+
+.nav-link:hover { color: var(--arctic-blue); }
+
+.btn-register { 
+    background: var(--arctic-dark); 
+    color: var(--pure-white); 
+    padding: 10px 22px; 
+    border-radius: 5px; 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-register:hover { background: var(--arctic-blue); }
+
+/* ==========================================================================
+   3. HERO SLIDER (ANIMADO)
+   ========================================================================== */
+.hero-container { 
+    position: relative; 
+    width: 100%; 
+    height: 550px; 
+    overflow: hidden; 
+    background: #000;
+}
+
+.hero-slide { 
+    position: absolute; 
+    inset: 0; 
+    opacity: 0; 
+    transition: opacity 1s ease-in-out; 
+    background-size: cover; 
+    background-position: center; 
+    display: flex; 
+    align-items: center; 
+}
+
+.hero-slide.active { opacity: 1; z-index: 1; }
+
+.hero-overlay { 
+    position: absolute; 
+    inset: 0; 
+    background: linear-gradient(to right, rgba(36, 60, 76, 0.8), rgba(36, 60, 76, 0.2)); 
+}
+
+.hero-content { 
+    position: relative; 
+    z-index: 10; 
+    color: var(--pure-white); 
+    padding: 0 8%; 
+    max-width: 800px; 
+}
+
+.hero-content h2 { font-size: 3.5rem; margin-bottom: 15px; line-height: 1.1; }
+
+.hero-ctrl {
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2); 
+    border: none; 
+    color: white;
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    z-index: 20; 
+    font-size: 1.2rem; 
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-ctrl:hover { background: var(--arctic-blue); }
+.hero-prev { left: 30px; }
+.hero-next { right: 30px; }
+
+/* ==========================================================================
+   4. CATEGORÍAS
+   ========================================================================== */
+.categories-section { padding: 60px 5%; background: #ffffff; }
+
+.categories-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.category-card {
+    height: 180px;
+    background: var(--pure-white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #243C4C;
+    padding: 20px;
+}
+ 
+.category-card a {
+     color: var(--arctic-blue); 
+     text-decoration: none; 
+     transition: 0.3s; 
+}
+
+
+    
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.08);
+    border-color: var(--arctic-blue);
+}
+
+/* ==========================================================================
+   5. INFO BANNER (VERDE)
+   ========================================================================== */
+.info-banner { background: var(--accent-green); color: white; padding: 30px 5%; }
+
+.info-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    display: flex; 
+    justify-content: space-around; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+    
+}
+
+.info-item { display: flex; align-items: center; gap: 15px; }
+
+.icon-circle { 
+    background: rgba(255, 255, 255, 0.2); 
+    width: 55px; 
+    height: 55px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.5rem; 
+}
+
+/* ==========================================================================
+   6. ANUNCIO NOVEDADES/CLASICOS 
+   ========================================================================== */
+.header-title {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .banner-container {
+            display: flex;
+            height: 400px; /* Ajusta la altura a tu gusto */
+            width: 100%;
+            gap: 10px; /* Espacio entre las dos secciones */
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .section {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            filter: brightness(0.9);
+        }
+
+        /* Imágenes de fondo */
+        .section.novedades {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=1000') no-repeat center/cover;
+        }
+
+        .section.clasicos {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1499257398700-43669759a540?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center/cover;
+        }
+
+        .section h2 {
+            color: white;
+            font-size: 3rem;
+            z-index: 1;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+/* ==========================================================================
+   7. CARRUSEL DE LIBROS (SCROLL NATIVO)
+   ========================================================================== */
+.top-ventas-section { padding: 60px 5%; background: #fff; }
+
+        .main-title { 
+            text-align: center; 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            margin-bottom: 40px; 
+            color: var(--arctic-dark);
+        }
+
+        .carousel-wrapper { 
+            position: relative; 
+            max-width: 1250px; 
+            margin: 0 auto; 
+            display: flex; 
+            align-items: center; 
+        }
+
+        .carousel-viewport { 
+            overflow-x: auto; 
+            scroll-behavior: smooth; 
+            width: 100%; 
+            padding: 20px 5px;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .carousel-viewport::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+        .carousel-track { display: flex; gap: 25px; }
+
+        .book-card { 
+            min-width: 220px; 
+            max-width: 220px;
+            flex: 0 0 auto; 
+            transition: 0.3s;
+        }
+
+        .img-box { position: relative; margin-bottom: 15px; }
+
+        .img-box img { 
+            width: 100%; 
+            height: 320px; 
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1); 
+            transition: 0.3s; 
+        }
+
+        .book-card:hover .img-box img { transform: translateY(-8px); }
+
+        /* Badges y Ranking */
+        .badge { 
+            position: absolute; 
+            top: 0; left: 0; 
+            padding: 5px 12px; 
+            font-size: 0.7rem; 
+            font-weight: bold; 
+            color: white; 
+            z-index: 5; 
+            border-radius: 8px 0 8px 0;
+            text-transform: uppercase;
+        }
+        .badge.gold { background: #f5a623; }
+        .badge.pink { background: var(--accent-pink); }
+        .badge.blue { background: var(--arctic-blue); }
+
+        .rank { 
+            position: absolute; 
+            bottom: -10px; left: -10px; 
+            background: var(--arctic-blue); 
+            color: white; 
+            width: 40px; height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: bold; 
+            z-index: 6; 
+            border-radius: 4px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .book-title 
+        { font-size: 0.95rem; 
+            font-weight: 700; 
+            margin-bottom: 5px; 
+            height: 2.5em; 
+            overflow: hidden; 
+            color: #333; 
+        }
+
+        .book-author 
+        { color: var(--arctic-blue);
+             font-size: 0.85rem; 
+             margin-bottom: 5px; 
+            }
+
+        .book-genre
+         { font-size: 0.7rem;
+             color: var(--arctic-steel); 
+             margin-bottom: 15px;
+              text-transform: uppercase; 
+              letter-spacing: 1px; 
+            }
+
+        .btn-buy { 
+            background: var(--accent-green); 
+            color: white; 
+            border: none; 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+
+        .btn-buy:hover 
+        { background: #5ea31a;
+             transform: scale(1.02); 
+            }
+
+        /* Botones Navegación */
+        .nav-btn { 
+            background: var(--arctic-dark); 
+            color: white; 
+            border: none; 
+            width: 45px; height: 45px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            position: absolute; 
+            z-index: 10; 
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover 
+        { background: var(--arctic-blue);
+             transform: scale(1.1); 
+            }
+
+        .prev-btn { 
+            left: -20px; 
+        }
+
+        .next-btn {
+             right: -20px; 
+            }
+
+/* ==========================================================================
+   7. PROMOCION DE APP 
+   ========================================================================== */
+
+   .app-promo-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background-color: var(--bg-light);
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+
+        /* Bloque de Texto */
+        .promo-content {
+            flex: 1;
+        }
+
+        .promo-content h2 {
+            color: var(--primary-blue);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .promo-content p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 550px;
+        }
+
+        .download-links {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .store-btn {
+            height: 45px;
+            transition: transform 0.2s ease;
+        }
+
+        .store-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .web-link {
+            display: inline-block;
+            color: var(--primary-blue);
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .web-link:hover {
+            border-bottom-color: var(--accent-green);
+        }
+
+        /* Bloque de Imagen */
+        .promo-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .phone-display {
+            width: 100%;
+            max-width: 480px;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+            /* Aquí pones la imagen de tu mockup */
+        }
+
+        /* Decoración de fondo */
+        .circle-decor {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(114, 191, 68, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+
+   .main-footer { 
+    background: var(--arctic-dark); 
+    color: white; 
+    padding: 70px 5% 30px; 
+    margin-top: 50px; 
+}
+
+.footer-top { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 40px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.footer-brand img { 
+    height: 70px; 
+    margin-bottom: 20px;
+    filter: brightness(0) invert(1); 
+    }
+
+.footer-brand p { color: var(--arctic-light); font-size: 0.95rem; margin-bottom: 20px; }
+
+.social-icons { display: flex; gap: 15px; }
+
+.social-icons a { 
+    color: white; 
+    font-size: 1.4rem; 
+    transition: 0.3s; 
+    background: rgba(255,255,255,0.1); 
+    width: 40px; 
+    height: 40px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.social-icons a:hover { background: var(--accent-green); transform: translateY(-3px); }
+
+.footer-links h4, .footer-contact h4 { 
+    font-size: 1.2rem; 
+    margin-bottom: 25px; 
+    position: relative; 
+}
+
+.footer-links h4::after {
+    content: ''; 
+    position: absolute; 
+    left: 0; 
+    bottom: -8px;
+    width: 30px; 
+    height: 2px; 
+    background: var(--accent-green);
+}
+
+.footer-links ul { 
+    list-style: none;
+ }
+
+.footer-links li {
+     margin-bottom: 12px; 
+    }
+
+.footer-links a {
+     color: var(--arctic-light); 
+     text-decoration: none; 
+     transition: 0.3s; 
+    }
+
+.footer-links a:hover {
+     color: white; 
+    padding-left: 5px; 
+}
+
+.footer-bottom { 
+    text-align: center; 
+    margin-top: 60px; 
+    padding-top: 30px; 
+    border-top: 1px solid rgba(255,255,255,0.1); 
+    font-size: 0.85rem; 
+    color: var(--arctic-steel);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .nav-btn { display: none; } /* En tablets se usa el dedo para deslizar */
+    .carousel-viewport { overflow-x: auto; }
+    .hero-content h2 { font-size: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+    header { padding: 10px 20px; }
+    nav { display: none; } /* Aquí podrías añadir un menú hamburguesa */
+    .hero-container { height: 400px; }
+    .hero-content h2 { font-size: 2rem; }
+}
+
+/* Responsivo para móviles */
+        @media (max-width: 768px) {
+        
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .content-right {
+                order: -1; /* Mover imagen arriba en móviles */
+            }
+            .store-badges {
+                align-self: center;
+                flex-direction: row;
+            }
+            h1 { font-size: 32px; }
+
+        }
+
+
+        /* Responsivo */
+        @media (max-width: 992px) {
+            .app-promo-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            .promo-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .download-links {
+                justify-content: center;
+            }
+            .promo-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Responsivo para móviles */
+        @media (max-width: 768px) {
+            .banner-container {
+                flex-direction: column;
+                height: 600px;
+            }
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
